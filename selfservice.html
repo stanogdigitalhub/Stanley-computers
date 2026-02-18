@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Self Service</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/selfservice">Self Service</a>
+</nav>
+
+<h2>Request a Service</h2>
+
+<form method="POST">
+    <label>Your Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Select Service:</label><br>
+    <select name="service">
+        <option>KRA PIN Registration</option>
+        <option>KRA PIN Retrieval</option>
+        <option>Email Recovery</option>
+    </select><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>

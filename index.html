@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stanog Computer Services - Online Services Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; padding:0; background:#0f2027; color:#fff; }
+
+        /* Navigation */
+        nav { display:flex; justify-content:center; gap:20px; background:rgba(0,0,0,0.8); padding:12px; font-weight:bold; }
+        nav a { text-decoration:none; color:#FFD700; transition:0.3s; }
+        nav a:hover { color:#fff; }
+
+        /* Hero Section */
+        header { height:300px; display:flex; justify-content:center; align-items:center; text-align:center; background:linear-gradient(270deg, #0f2027, #203a43, #2c5364); background-size:600% 600%; animation: gradientAnimation 15s ease infinite; }
+        .hero-content { position:relative; color:#fff; }
+        .hero-content h1 { font-size:40px; margin:0; text-shadow:2px2px10px rgba(0,0,0,0.7); }
+        .hero-content p { font-size:18px; margin-top:10px; text-shadow:1px1px5px rgba(0,0,0,0.6); }
+        @keyframes gradientAnimation { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+
+        /* Admin Button in Hero */
+        .admin-hero-btn { margin-top:20px; padding:15px 25px; font-size:18px; font-weight:bold; color:#fff; background:linear-gradient(145deg, #FFD700, #FFB700); border:none; border-radius:12px; cursor:pointer; box-shadow:0 6px 10px rgba(0,0,0,0.4); transition:0.3s; }
+        .admin-hero-btn:hover { transform:scale(1.05); }
+
+        /* Services Cards */
+        .services-container { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; padding:40px 20px; }
+        .card { background: rgba(255,255,255,0.1); backdrop-filter: blur(15px); padding:25px; width:320px; border-radius:20px; box-shadow:0 8px 25px rgba(0,0,0,0.3); text-align:center; transition:0.5s; }
+        .card:hover { transform:translateY(-8px) scale(1.03); box-shadow:0 15px 30px rgba(0,0,0,0.5); }
+        .card h3 { font-size:22px; margin-bottom:15px; }
+        .card p { font-size:16px; line-height:1.5; }
+
+        /* Instruction Buttons */
+        .instruction-btn { border:none; color:#fff; font-weight:bold; padding:12px 20px; border-radius:8px; cursor:pointer; width:100%; margin-top:10px; font-size:16px; box-shadow:0 4px 6px rgba(0,0,0,0.3); transition:0.3s; }
+        .instruction-btn[data-target^="kra"] { background:linear-gradient(145deg, #FFD700, #FFB700); }
+        .instruction-btn[data-target^="gmail"] { background:linear-gradient(145deg, #FF8C00, #FFA500); }
+        .instruction-btn[data-target^="outlook"] { background:linear-gradient(145deg, #1E90FF, #00BFFF); }
+        .instruction-btn[data-target^="yahoo"] { background:linear-gradient(145deg, #8A2BE2, #A020F0); }
+        .instruction-btn[data-target^="social"] { background:linear-gradient(145deg, #FF69B4, #FF1493); }
+        .instruction-btn[data-target^="cloud"] { background:linear-gradient(145deg, #00CED1, #20B2AA); }
+        .instruction-btn[data-target^="payment"] { background:linear-gradient(145deg, #DAA520, #B8860B); }
+        .instruction-btn[data-target^="academic"] { background:linear-gradient(145deg, #7B68EE, #6A5ACD); }
+        .instruction-btn[data-target^="cybersec"] { background:linear-gradient(145deg, #FF4500, #FF6347); }
+        .instruction-btn[data-target^="webhost"] { background:linear-gradient(145deg, #FF00FF, #8B008B); }
+        .instruction-btn:hover { transform:translateY(-3px); box-shadow:0 8px 12px rgba(0,0,0,0.5); }
+
+        .help-btn { background:linear-gradient(145deg, #FF4D4D, #FF1A1A); border:none; color:#fff; font-weight:bold; padding:10px 15px; border-radius:8px; cursor:pointer; width:100%; margin-top:8px; transition:0.3s; box-shadow:0 4px 6px rgba(0,0,0,0.3); }
+        .help-btn:hover { transform:translateY(-2px); box-shadow:0 8px 12px rgba(255,0,0,0.6); }
+
+        .instruction-content { display:none; background:rgba(255,255,255,0.05); padding:10px; border-radius:10px; margin-top:8px; color:#ddd; }
+        .instruction-content p { margin:5px 0 0 0; }
+
+        /* Modals */
+        .modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.6); }
+        .modal-content { background-color:#1a1a1a; margin:15% auto; padding:30px; border-radius:15px; width:80%; max-width:400px; text-align:center; color:#fff; box-shadow:0 8px 25px rgba(0,0,0,0.5); position:relative; }
+        .close-btn { color:#fff; float:right; font-size:28px; font-weight:bold; cursor:pointer; }
+        .close-btn:hover { color:#FFD700; }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/selfservice">Self Service</a>
+    <a href="#" id="adminBtn" title="Admin Panel">🛠️ Admin</a>
+</nav>
+
+<!-- Hero Section -->
+<header>
+    <div class="hero-content">
+        <h1>Stanog Computer Services</h1>
+        <p>All cyber, email, cloud, payment, and academic services</p>
+        <button class="admin-hero-btn" id="adminHeroBtn">Admin Panel</button>
+    </div>
+</header>
+
+<!-- Services -->
+<div class="services-container">
+
+    <!-- KRA Services -->
+    <div class="card">
+        <h3>KRA PIN Services</h3>
+        <p>Registration & Retrieval</p>
+        <button class="instruction-btn" data-target="kra_newpin">New PIN Registration</button>
+        <div class="instruction-content" id="kra_newpin">
+            <p>Visit eCitizen portal → Register for KRA PIN → Fill details</p>
+            <form class="service-form"><input type="hidden" name="service" value="new_pin_registration"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="kra_retrieval">PIN Retrieval</button>
+        <div class="instruction-content" id="kra_retrieval">
+            <p>Visit eCitizen → Retrieve PIN → Provide ID</p>
+            <form class="service-form"><input type="hidden" name="service" value="pin_retrieval"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="kra_update">Update PIN Details</button>
+        <div class="instruction-content" id="kra_update">
+            <p>Login eCitizen → Update Info → Submit changes</p>
+            <form class="service-form"><input type="hidden" name="service" value="update_pin"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Email Services -->
+    <div class="card">
+        <h3>Email Services</h3>
+        <p>Recovery, Setup & Security</p>
+        <button class="instruction-btn" data-target="gmail">Recover Gmail</button>
+        <div class="instruction-content" id="gmail">
+            <p>Recover Gmail → Enter recovery email/phone → Follow steps</p>
+            <form class="service-form"><input type="hidden" name="service" value="recover_gmail"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="outlook">Recover Outlook</button>
+        <div class="instruction-content" id="outlook">
+            <p>Recover Outlook → Enter recovery info → Follow steps</p>
+            <form class="service-form"><input type="hidden" name="service" value="recover_outlook"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="yahoo">Recover Yahoo</button>
+        <div class="instruction-content" id="yahoo">
+            <p>Recover Yahoo → Enter recovery info → Follow steps</p>
+            <form class="service-form"><input type="hidden" name="service" value="recover_yahoo"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Social Media Services -->
+    <div class="card">
+        <h3>Social Media Services</h3>
+        <button class="instruction-btn" data-target="social_facebook">Facebook Recovery</button>
+        <div class="instruction-content" id="social_facebook">
+            <p>Recover Facebook account → Enter email/phone → Follow instructions</p>
+            <form class="service-form"><input type="hidden" name="service" value="facebook_recovery"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="social_instagram">Instagram Recovery</button>
+        <div class="instruction-content" id="social_instagram">
+            <p>Recover Instagram account → Enter username/email → Follow instructions</p>
+            <form class="service-form"><input type="hidden" name="service" value="instagram_recovery"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Cloud Services -->
+    <div class="card">
+        <h3>Cloud Services</h3>
+        <button class="instruction-btn" data-target="cloud_gdrive">Google Drive Setup</button>
+        <div class="instruction-content" id="cloud_gdrive">
+            <p>Setup Google Drive account, backup files, share folders</p>
+            <form class="service-form"><input type="hidden" name="service" value="gdrive_setup"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="cloud_dropbox">Dropbox Setup</button>
+        <div class="instruction-content" id="cloud_dropbox">
+            <p>Setup Dropbox account → Upload/backup files → Share folders</p>
+            <form class="service-form"><input type="hidden" name="service" value="dropbox_setup"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Payment Services -->
+    <div class="card">
+        <h3>Payment Platforms</h3>
+        <button class="instruction-btn" data-target="payment_paypal">PayPal Setup/Recovery</button>
+        <div class="instruction-content" id="payment_paypal">
+            <p>Setup or recover PayPal account → Follow verification</p>
+            <form class="service-form"><input type="hidden" name="service" value="paypal_setup"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="payment_mpesa">Mpesa Linking</button>
+        <div class="instruction-content" id="payment_mpesa">
+            <p>Link Mpesa to bank account → Follow steps → Test transaction</p>
+            <form class="service-form"><input type="hidden" name="service" value="mpesa_linking"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Academic Services -->
+    <div class="card">
+        <h3>Academic Services</h3>
+        <button class="instruction-btn" data-target="academic_registration">University Registration Guidance</button>
+        <div class="instruction-content" id="academic_registration">
+            <p>Guide on registration portals, fill forms, submit documents</p>
+            <form class="service-form"><input type="hidden" name="service" value="university_registration"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Cybersecurity Services -->
+    <div class="card">
+        <h3>Cyber Security Services</h3>
+        <button class="instruction-btn" data-target="cybersec_audit">Password & Security Audit</button>
+        <div class="instruction-content" id="cybersec_audit">
+            <p>Check password strength, detect breaches, phishing guidance</p>
+            <form class="service-form"><input type="hidden" name="service" value="cybersecurity_audit"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Website & Hosting Services -->
+    <div class="card">
+        <h3>Website & Hosting</h3>
+        <button class="instruction-btn" data-target="webhost_domain">Domain Registration</button>
+        <div class="instruction-content" id="webhost_domain">
+            <p>Register domain → Configure DNS → Setup hosting</p>
+            <form class="service-form"><input type="hidden" name="service" value="domain_registration"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+</div>
+
+<!-- Admin Password Modal -->
+<div id="passwordModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <h2>Admin Login 🔒</h2>
+        <input type="password" id="adminPassword" placeholder="Enter Password">
+        <br>
+        <button id="loginBtn">Login</button>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal">
+  <div class="modal-content">
+    <span id="closeSuccessModal" class="close-btn">&times;</span>
+    <h2>🎉 Congratulations!</h2>
+    <p id="modalText">Your service request has been submitted successfully. Our team will assist you shortly.</p>
+  </div>
+</div>
+
+<script>
+    const ADMIN_PASSWORD="Stan@1234";
+
+    // Admin login modal
+    const adminBtn=document.getElementById('adminBtn');
+    const adminHeroBtn=document.getElementById('adminHeroBtn');
+    const passwordModal=document.getElementById('passwordModal');
+    const closeModal=document.getElementById('closeModal');
+    const loginBtn=document.getElementById('loginBtn');
+
+    function openAdminModal(){ passwordModal.style.display='flex'; document.getElementById('adminPassword').value=''; }
+    adminBtn.addEventListener('click', e=>{ e.preventDefault(); openAdminModal(); });
+    adminHeroBtn.addEventListener('click', openAdminModal);
+    closeModal.onclick=()=>{ passwordModal.style.display='none'; }
+    window.onclick=event=>{ if(event.target==passwordModal) passwordModal.style.display='none'; }
+
+    loginBtn.addEventListener('click', ()=>{
+        const entered=document.getElementById('adminPassword').value;
+        if(entered===ADMIN_PASSWORD){ window.location.href="/admin"; }
+        else if(entered===null){ alert("Admin login cancelled."); }
+        else{ alert("Incorrect password! Access denied."); }
+    });
+    document.getElementById('adminPassword').addEventListener('keypress', e=>{ if(e.key==='Enter') loginBtn.click(); });
+
+    // Toggle instruction contents
+    document.querySelectorAll('.instruction-btn[data-target]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+            const targetId=btn.getAttribute('data-target');
+            const targetDiv=document.getElementById(targetId);
+            document.querySelectorAll('.instruction-content').forEach(div=>{ if(div.id!==targetId) div.style.display='none'; });
+            targetDiv.style.display=targetDiv.style.display==='block'?'none':'block';
+        });
+    });
+
+    // Request submission modal
+    const successModal=document.getElementById('successModal');
+    const closeSuccessModal=document.getElementById('closeSuccessModal');
+    closeSuccessModal.onclick=()=>{ successModal.style.display='none'; }
+    window.onclick=event=>{ if(event.target==successModal) successModal.style.display='none'; }
+
+    document.querySelectorAll('.service-form').forEach(form=>{
+        form.addEventListener('submit', e=>{
+            e.preventDefault();
+            const serviceName=form.querySelector('input[name="service"]').value;
+            document.getElementById('modalText').innerText=`🎉 Congratulations! Your request for "${serviceName}" has been submitted successfully. Our team will assist you shortly.`;
+            successModal.style.display='flex';
+        });
+    });
+</script>
+
+</body>
+</html>

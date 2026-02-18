@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stanog Computer Services - Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; padding:0; background:#0f2027; color:#fff; }
+        
+        /* Navigation */
+        nav { display:flex; justify-content:center; gap:20px; background:rgba(0,0,0,0.8); padding:12px; font-weight:bold; }
+        nav a { text-decoration:none; color:#FFD700; transition:0.3s; }
+        nav a:hover { color:#fff; }
+
+        h1 { text-align:center; margin-top:30px; color:#FFD700; }
+
+        /* Services Cards */
+        .services-container { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; padding:40px 20px; }
+        .card { background: rgba(255,255,255,0.1); backdrop-filter: blur(15px); padding:25px; width:320px; border-radius:20px; box-shadow:0 8px 25px rgba(0,0,0,0.3); text-align:center; transition:0.5s; }
+        .card:hover { transform:translateY(-8px) scale(1.03); box-shadow:0 15px 30px rgba(0,0,0,0.5); }
+        .card h3 { font-size:22px; margin-bottom:15px; }
+        .card p { font-size:16px; line-height:1.5; }
+
+        /* Buttons */
+        .instruction-btn { border:none; color:#fff; font-weight:bold; padding:12px 20px; border-radius:8px; cursor:pointer; width:100%; margin-top:10px; font-size:16px; box-shadow:0 4px 6px rgba(0,0,0,0.3); transition:0.3s; }
+        .instruction-btn[data-target^="kra"] { background:linear-gradient(145deg, #FFD700, #FFB700); }
+        .instruction-btn[data-target^="gmail"] { background:linear-gradient(145deg, #FF8C00, #FFA500); }
+        .instruction-btn[data-target^="outlook"] { background:linear-gradient(145deg, #1E90FF, #00BFFF); }
+        .instruction-btn[data-target^="yahoo"] { background:linear-gradient(145deg, #8A2BE2, #A020F0); }
+        .instruction-btn[data-target^="social"] { background:linear-gradient(145deg, #FF69B4, #FF1493); }
+        .instruction-btn[data-target^="cloud"] { background:linear-gradient(145deg, #00CED1, #20B2AA); }
+        .instruction-btn[data-target^="payment"] { background:linear-gradient(145deg, #DAA520, #B8860B); }
+        .instruction-btn[data-target^="academic"] { background:linear-gradient(145deg, #7B68EE, #6A5ACD); }
+        .instruction-btn[data-target^="cybersec"] { background:linear-gradient(145deg, #FF4500, #FF6347); }
+        .instruction-btn[data-target^="webhost"] { background:linear-gradient(145deg, #FF00FF, #8B008B); }
+        .instruction-btn:hover { transform:translateY(-3px); box-shadow:0 8px 12px rgba(0,0,0,0.5); }
+
+        .help-btn { background:linear-gradient(145deg, #FF4D4D, #FF1A1A); border:none; color:#fff; font-weight:bold; padding:10px 15px; border-radius:8px; cursor:pointer; width:100%; margin-top:8px; transition:0.3s; box-shadow:0 4px 6px rgba(0,0,0,0.3); }
+        .help-btn:hover { transform:translateY(-2px); box-shadow:0 8px 12px rgba(255,0,0,0.6); }
+
+        .instruction-content { display:none; background:rgba(255,255,255,0.05); padding:10px; border-radius:10px; margin-top:8px; color:#ddd; }
+        .instruction-content p { margin:5px 0 0 0; }
+
+        /* Modal */
+        .modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.6); }
+        .modal-content { background-color:#1a1a1a; margin:15% auto; padding:30px; border-radius:15px; width:80%; max-width:400px; text-align:center; color:#fff; box-shadow:0 8px 25px rgba(0,0,0,0.5); position:relative; }
+        .close-btn { color:#fff; float:right; font-size:28px; font-weight:bold; cursor:pointer; }
+        .close-btn:hover { color:#FFD700; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/selfservice">Self Service</a>
+</nav>
+
+<h1>Our Services</h1>
+
+<div class="services-container">
+    <!-- Example: KRA Services -->
+    <div class="card">
+        <h3>KRA PIN Services</h3>
+        <p>Registration & Retrieval</p>
+        <button class="instruction-btn" data-target="kra_newpin">New PIN Registration</button>
+        <div class="instruction-content" id="kra_newpin">
+            <p>Visit eCitizen portal → Register for KRA PIN → Fill details</p>
+            <form class="service-form"><input type="hidden" name="service" value="new_pin_registration"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="kra_retrieval">PIN Retrieval</button>
+        <div class="instruction-content" id="kra_retrieval">
+            <p>Visit eCitizen → Retrieve PIN → Provide ID</p>
+            <form class="service-form"><input type="hidden" name="service" value="pin_retrieval"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Email Services -->
+    <div class="card">
+        <h3>Email Services</h3>
+        <p>Recovery, Setup & Security</p>
+        <button class="instruction-btn" data-target="gmail">Recover Gmail</button>
+        <div class="instruction-content" id="gmail">
+            <p>Recover Gmail → Enter recovery email/phone → Follow steps</p>
+            <form class="service-form"><input type="hidden" name="service" value="recover_gmail"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="outlook">Recover Outlook</button>
+        <div class="instruction-content" id="outlook">
+            <p>Recover Outlook → Enter recovery info → Follow steps</p>
+            <form class="service-form"><input type="hidden" name="service" value="recover_outlook"><button class="help-btn">Request Help</button></form>
+        </div>
+        <button class="instruction-btn" data-target="yahoo">Recover Yahoo</button>
+        <div class="instruction-content" id="yahoo">
+            <p>Recover Yahoo → Enter recovery info → Follow steps</p>
+            <form class="service-form"><input type="hidden" name="service" value="recover_yahoo"><button class="help-btn">Request Help</button></form>
+        </div>
+    </div>
+
+    <!-- Add other services as in index.html (Social, Cloud, Payment, Academic, Cybersec, Webhost) -->
+    <!-- Copy the same card structures from index.html to here -->
+
+</div>
+
+<!-- Modal for Submission -->
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <span id="closeSuccessModal" class="close-btn">&times;</span>
+        <h2>🎉 Congratulations!</h2>
+        <p id="modalText">Your service request has been submitted successfully. Our team will assist you shortly.</p>
+    </div>
+</div>
+
+<script>
+    // Toggle instructions
+    document.querySelectorAll('.instruction-btn[data-target]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+            const targetId=btn.getAttribute('data-target');
+            const targetDiv=document.getElementById(targetId);
+            document.querySelectorAll('.instruction-content').forEach(div=>{ if(div.id!==targetId) div.style.display='none'; });
+            targetDiv.style.display=targetDiv.style.display==='block'?'none':'block';
+        });
+    });
+
+    // Form submission modal
+    const successModal=document.getElementById('successModal');
+    const closeSuccessModal=document.getElementById('closeSuccessModal');
+    closeSuccessModal.onclick=()=>{ successModal.style.display='none'; }
+    window.onclick=event=>{ if(event.target==successModal) successModal.style.display='none'; }
+
+    document.querySelectorAll('.service-form').forEach(form=>{
+        form.addEventListener('submit', e=>{
+            e.preventDefault();
+            const serviceName=form.querySelector('input[name="service"]').value;
+            document.getElementById('modalText').innerText=`🎉 Congratulations! Your request for "${serviceName}" has been submitted successfully. Our team will assist you shortly.`;
+            successModal.style.display='flex';
+        });
+    });
+</script>
+
+</body>
+</html>

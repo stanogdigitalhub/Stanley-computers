@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stanog Computer Services - Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f2027;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #1c1c1c;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 { margin: 0; color: #FFD700; }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background: #2c2c2c;
+            padding: 12px;
+        }
+        nav a { color: #fff; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #FFD700; }
+
+        .admin-container {
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background: #333;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            margin: 2px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .complete-btn { background: linear-gradient(145deg, #32CD32, #00FF7F); color: #fff; }
+        .help-btn { background: linear-gradient(145deg, #FF4500, #FF6347); color: #fff; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+        .modal-content {
+            background-color: #1a1a1a;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+        }
+        #closeModal {
+            color: #fff;
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #closeModal:hover { color: #FFD700; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Stanog Computer Services - Admin Panel</h1>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/admin">Admin Panel</a>
+</nav>
+
+<div class="admin-container">
+    <h2>All Service Requests</h2>
+    <table id="requestsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Service</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Example row, in Flask loop you will populate dynamically -->
+            <tr>
+                <td>1</td>
+                <td>New PIN Registration</td>
+                <td>KRA</td>
+                <td>Pending</td>
+                <td>2026-02-18 14:30</td>
+                <td>
+                    <button class="action-btn complete-btn">Mark Complete</button>
+                    <button class="action-btn help-btn">Request Help</button>
+                </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Recover Gmail</td>
+                <td>Email</td>
+                <td>Pending</td>
+                <td>2026-02-18 14:45</td>
+                <td>
+                    <button class="action-btn complete-btn">Mark Complete</button>
+                    <button class="action-btn help-btn">Request Help</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div id="infoModal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal">&times;</span>
+    <h2>Request Details</h2>
+    <p id="modalText">Request info will appear here.</p>
+  </div>
+</div>
+
+<script>
+    // Close modal
+    const modal=document.getElementById('infoModal');
+    const closeModal=document.getElementById('closeModal');
+    closeModal.onclick=()=>{modal.style.display='none';}
+    window.onclick=event=>{if(event.target==modal) modal.style.display='none';}
+
+    // Example: Handle "Request Help" click
+    document.querySelectorAll('.help-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+            const row=btn.closest('tr');
+            const service=row.children[1].innerText;
+            const category=row.children[2].innerText;
+            modal.style.display='block';
+            document.getElementById('modalText').innerText=`User requested help for "${service}" under category "${category}". Contact user to provide assistance.`;
+        });
+    });
+
+    // Example: Handle "Mark Complete" click
+    document.querySelectorAll('.complete-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+            const row=btn.closest('tr');
+            row.children[3].innerText='Completed';
+            btn.disabled=true;
+            btn.innerText='Completed';
+        });
+    });
+</script>
+
+</body>
+</html>
